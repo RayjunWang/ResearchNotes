@@ -1,0 +1,316 @@
+BOREL STEINER TRIPLE SYSTEMS ON COUNTABLE BOREL EQUIVALENCE RELATIONS
+Date: 2026-10-30 (Asia/Shanghai)
+Status: research proof and selected supporting notes; pending, not formally archived.
+
+MAIN RESULT
+
+Every aperiodic countable Borel equivalence relation admits a Borel Steiner
+triple system on its classes. Consequently every aperiodic treeable CBER,
+every orbit relation of an action with infinite orbits, and Turing equivalence
+admit such systems.
+
+More precisely, a CBER is Steiner-triple-system structurable if and only if
+each finite class has cardinality congruent to 1 or 3 modulo 6. The sufficiency
+for the finite part uses the classical finite existence theorem. Singleton
+classes carry the empty family of triples, as permitted by the definition.
+
+The unrestricted assertion about every treeable CBER needs this finite-class
+qualification: a single class of size two is a treeable counterexample.
+
+This universal construction was developed in this research session. The
+sources below support the definitions and classical background, not an
+attribution of the universal construction. No claim of bibliographic novelty
+is made. Several collaborating agents checked the proof, especially the
+collision argument and the finite-anchor exception; this is mathematical
+checking within the same AI research session, not external peer review.
+
+DEFINITIONS AND BOREL CONVENTIONS
+
+Let E be a CBER on a standard Borel space X. Write [E]^k for the space of
+k-element subsets of X contained in a single E-class, equipped with its
+standard Borel structure using sorted tuples in a fixed Borel linear order.
+A Borel STS structuring is a Borel subset B of [E]^3 such that every member
+of [E]^2 lies in exactly one member of B. Its symmetric ternary relation is
+therefore Borel. The third-point function on E minus the diagonal is Borel
+by unique-section uniformization. Setting x*x=x gives a Borel classwise
+Steiner quasigroup satisfying commutativity and x*(x*y)=y.
+
+A partial STS uses each pair at most once. Its used-pair graph has an edge
+xy exactly when some existing triple contains x and y. We keep this graph
+locally finite at every finite construction stage.
+
+ELEMENTARY BOREL TOOLS
+
+1. Locally finite exhaustion of E.
+
+By Lusin--Novikov, choose Borel functions f_i:X->X such that
+{f_i(x):i in N}=[x]_E, with repetitions allowed. For m in N let D_m be the
+undirected graph on X whose distinct vertices x,y are adjacent exactly when
+y belongs to {f_0(x),...,f_m(x)} and x belongs to
+{f_0(y),...,f_m(y)}. These graphs increase, have degree at most m+1, and
+their union is E minus the diagonal.
+
+2. Countable Borel coloring of a locally finite graph.
+
+Inject its standard Borel vertex space Borelly into 2^N. For each vertex v,
+choose the shortest finite initial segment of its binary label that differs
+from the same-length initial segment of every neighbor. Such a length exists
+because v has finitely many neighbors. Use this finite binary word as its
+color. Adjacent vertices cannot have the same color. All choices are Borel.
+
+3. Decomposing finite hyperedges into disjoint Borel families.
+
+Fix k>=2 and a Borel subfamily H of [E]^k. Let H_m consist of its members
+whose every pair lies in D_m. Each point belongs to only finitely many
+members of H_m, because the other k-1 vertices must be D_m-neighbors.
+The intersection graph on H_m (two distinct hyperedges are adjacent when
+they intersect) is locally finite and Borel. Color it using tool 2.
+Enumerating m and colors decomposes H as a countable union of Borel
+families of pairwise disjoint hyperedges. Overlap between different families
+does not matter. For k=2 this gives a countable Borel matching cover of
+E minus the diagonal. If desired, subtract earlier families to make the
+cover disjoint; each remaining family is still a matching.
+
+4. Finite complete sections imply smoothness.
+
+If a Borel set U meets each class in a finite nonempty set, the least
+member of U in that class, in a fixed Borel linear order, is a Borel
+class-invariant selector. Thus the equivalence relation is smooth.
+The same applies on the saturation of U if some classes miss U.
+Countable unions of invariant smooth Borel subsets are smooth: first
+choose the least index of a subset containing the class, then its selector.
+For a smooth aperiodic CBER, a selector followed by Lusin--Novikov provides
+a Borel enumeration without repetitions of each entire class, shared by
+every member of that class.
+
+AVOIDANCE LEMMA
+
+Let F be an aperiodic CBER on Y and let H be a locally finite Borel graph
+with edges inside F. Then Y has a Borel partition into H-independent
+three-element sets, each contained in an F-class. Equivalently, there is
+a Borel permutation T of Y with every cycle of length exactly three,
+T(y) F y, and no H-edge between y and T(y).
+
+Proof. Consider all H-independent members of [F]^3. Tool 3 decomposes
+them into countably many Borel families of pairwise disjoint triples.
+Process these families in order. At each step accept all triples disjoint
+from the vertices of triples accepted at previous steps. Within a family
+there are no conflicts. The union P is a Borel disjoint packing, maximal
+among H-independent F-triples. The vertex sets involved are Borel, since
+their incidence maps are finite-to-one (indeed injective after choosing a
+coordinate in a disjoint family).
+
+Let U be the uncovered set. If U met some F-class infinitely, one could
+choose three H-independent members there: take one point, avoid its
+finitely many neighbors for a second, then avoid the finite union of the
+two neighborhoods for a third. This would contradict maximality. Hence
+U meets every F-class finitely, and W=[U]_F is Borel and smooth by tool 4.
+
+On each class in W discard the previous packing and use its Borel
+enumeration. At each step take the first unused point and mark it used;
+take the first remaining unused point not H-adjacent to it and mark that
+point used; then take the first remaining unused point not H-adjacent to
+either and mark it used. Only finitely many points were used at any finite
+step, and each forbidden neighborhood is finite, so these choices exist.
+The first-unused rule ensures every point eventually appears. This is a
+Borel partition of each entire W-class into independent triples. Keep P
+off W. Finally cyclically order each triple by the fixed Borel linear
+order to obtain T. QED.
+
+PROOF OF THE MAIN RESULT
+
+Assume E is aperiodic. By tool 3 choose Borel matchings M_n covering [E]^2.
+Orient each matching using a fixed Borel order, writing
+
+  M_n = {{a,b_n(a)}: a in A_n},
+
+where b_n:A_n->B_n is a Borel bijection and A_n,B_n are disjoint.
+
+First isolate a smooth exception. Put
+
+  S_n = {x in X : 0 < |[x]_E intersect A_n| < infinity},
+  S   = union_n S_n.
+
+These sets are Borel and invariant. For each n, A_n intersect S_n is a
+finite nonempty complete section of E restricted to S_n, so S_n is smooth.
+Tool 4 makes S smooth as well. On every class in S put a fixed countably
+infinite STS using a Borel class enumeration. One explicit model is
+
+  V = (direct sum over N of F_2) minus {0},
+  blocks = {{u,v,u+v}: u,v in V, u!=v}.
+
+The third vector is nonzero and different from the first two, and each
+pair determines it uniquely. Thus this settles S.
+
+Work on the invariant complement X_0=X minus S and restrict all matchings
+and sides to X_0. For each n, every E-class meets A_n either infinitely
+or not at all. Hence E restricted to A_n is aperiodic.
+
+Inductively let P_n be a Borel partial STS on X_0 and G_n its locally
+finite used-pair graph. Start with P_0 empty. At stage n abbreviate
+A=A_n, B=B_n, b=b_n. On A define a symmetric Borel graph H_n by declaring
+distinct a,c adjacent if any of
+
+  G_n(a,c),  G_n(b(a),c),  G_n(b(c),a)
+
+holds. This graph is locally finite. The first two conditions give finite
+sets of c because G_n is locally finite; the third gives a finite set
+because b is injective. All its edges lie within E restricted to A.
+
+Apply the avoidance lemma to E restricted to A and H_n. Obtain a Borel
+permutation T_n:A->A all of whose cycles have length three. For each a
+whose target pair {a,b(a)} is still uncovered, add the triple
+
+  t_a = {a,b(a),T_n(a)}.
+
+Importantly, T_n is constructed on the WHOLE original side A_n, not just
+on the currently uncovered anchors. The latter subset might have finite
+class sections, which would invalidate use of the avoidance lemma.
+
+Check the induction:
+
+(a) Three distinct class members. Both a and T_n(a) belong to A, are
+distinct, and are E-equivalent. The point b(a) belongs to disjoint B and
+is E-equivalent to a.
+
+(b) No existing pair is reused. The target pair is uncovered by the rule
+for adding t_a. Since a and T_n(a) are not H_n-adjacent, neither
+{a,T_n(a)} nor {b(a),T_n(a)} is an edge of G_n.
+
+(c) No pair is repeated between different new triples. Each t_a has exactly
+one B-point, namely b(a), and different a have different B-points. Thus a
+pair shared by t_a and t_c must consist of their two A-points. Equality
+{a,T_n(a)}={c,T_n(c)} for a!=c forces T_n(a)=c and T_n(c)=a, a two-cycle.
+This contradicts the three-cycle property. Notice that this also handles
+any concern about a new non-target pair coinciding with another target:
+such a collision would need the same B-point in two different triples.
+
+(d) Local finiteness persists. A point of A can occur once as an anchor
+and once as the image of its unique T_n-predecessor. A point of B can occur
+only in the triple associated to b^{-1} of that point. Other points do not
+appear. Each vertex therefore belongs to at most two new triples. In fact
+the used-pair degree is at most 4n after n stages.
+
+(e) Every pair in M_n is covered after this stage: it either was covered
+already or received t_a.
+
+Let P be the union of P_n. It is Borel, every pair is covered because the
+M_n cover [E restricted to X_0]^2, and no pair is covered twice by (b),(c).
+Combine P with the previously chosen systems on S. This is the requested
+Borel STS on X. QED.
+
+FINITE CLASSES AND THE EXACT CHARACTERIZATION
+
+For a finite STS on v points, every point lies in (v-1)/2 triples and the
+total number of triples is v(v-1)/6. Hence nonempty finite orders must be
+1 or 3 modulo 6. Kirkman's finite existence theorem gives sufficiency.
+The sets of E-classes of each finite size are Borel. Their classes have
+Borel increasing enumerations, so one can transfer a fixed STS of that
+size to every class. Combining this finite construction with the main
+aperiodic theorem proves the stated if-and-only-if result for all CBERs.
+
+APPLICATIONS TO THE USER'S QUESTIONS
+
+1. Treeable CBERs: every aperiodic treeable CBER admits a Borel STS; more
+generally the only obstructions for treeable CBERs are the inadmissible
+finite class sizes. The actual proof uses no treeing.
+
+2. Free group actions: every free Borel action of a countably infinite
+group has infinite orbits, so it admits a Borel STS. Freeness is unnecessary
+if the action already has infinite orbits. For a finite group, a nonempty
+free action has an STS exactly when the group order is 1 or 3 modulo 6.
+
+3. Turing equivalence on 2^N is a countable Borel equivalence relation:
+each degree is countable because there are countably many oracle programs,
+and mutual Turing reducibility is Borel by its countable computation
+description. Every degree is infinite. For example, the reals 1^n 0
+concatenated with x, as n varies, are distinct and equivalent to x. The
+main theorem applies. The third-point map z=z(x,y) exists uniquely and is
+Borel for every distinct x equivalent_T y.
+
+Thus STS-structurability cannot distinguish Turing equivalence from the
+aperiodic treeable relations and cannot supply the proposed negative
+argument for non-treeability.
+
+AN ALTERNATIVE DIRECT PROOF FOR TURING EQUIVALENCE
+
+This useful independent route was found before the universal proof.
+
+For each degree C start with its elements as formal generators and no
+triples. At each stage add one distinct new formal point for every
+uncovered pair, and put that pair together with its new point in a triple.
+The union is an STS S(C): no old pair is reused, and every pair occurs at
+some finite stage and is completed at the next. This is the free-completion
+construction of Ma--Song, Section 2.2.
+
+The union Y of these fibers over all degrees is standard Borel. A point is
+a finite formal binary term with leaves all in one degree. Inductively the
+uncovered-pair predicate is Borel: the projection of the old triple
+relation to pairs is Borel since its sections have size at most one. Tag
+new unordered pairs using ordered representatives and take a countable
+disjoint union of stages. The triple relation in Y is Borel.
+
+The generator map i:2^N->Y is a Borel injection. Conversely, encode a term
+t by a finite syntax shape s, including its ordered-leaf count r, and a
+tuple of leaves x_0,...,x_{r-1}. Define
+
+  j(t) = 1^{code(s)} 0 concatenated with the interleaving
+         x_0 join ... join x_{r-1}.
+
+This is a Borel injection Y->2^N. Its value recovers the shape and leaves,
+and its Turing degree is that of every leaf, since all leaves have the
+same degree and a finite tuple of Turing reductions can be combined.
+Both injections preserve the associated degree. The usual Borel
+Cantor--Bernstein construction gives a degree-preserving Borel bijection
+h:2^N->Y. Pulling the triple relation back by h gives the required STS.
+
+A related general lemma is that E times I_N is STS-structurable for every
+CBER E, where I_N is the one-class relation on N. Free-complete the fibers
+[x]_E times N. Selecting one generator coordinate of each term gives a
+countable-to-one Borel map p:Y->X. Lusin--Novikov supplies a Borel natural
+number label c making t->(p(t),c(t)) injective. This and the generator
+inclusion yield class-preserving Borel Cantor--Bernstein. Thus every
+compressible CBER is STS-structurable using E isomorphic to E times I_N.
+For E_T, x->0 concatenated with x is a compression. These results are
+subsumed by the universal aperiodic theorem, but the direct degree coding
+gives an additional proof of the positive Turing conclusion.
+
+A ROUTE THAT SHOULD NOT BE CONFUSED WITH THE PROOF
+
+Requiring a fixed translation-invariant STS on a group torsor is stronger
+than Borel STS-structurability of an orbit relation. If a group has an
+involution g and acts freely on itself, a g-invariant STS cannot exist:
+the third point of {x,gx} would have to be fixed by g. This does not
+obstruct a Borel structuring, since the acting group need not preserve
+the chosen triples. The universal construction makes Borel choices from
+the ambient standard Borel space and imposes no such invariance.
+
+SOURCES AND RETRIEVAL SCOPE
+
+[1] A. S. Kechris, The Theory of Countable Borel Equivalence Relations,
+Chapter 13, Structurability, pp.126-130 (published 2024).
+https://www.cambridge.org/core/books/abs/theory-of-countable-borel-equivalence-relations/structurability/3CCA1B35B2C4CD891F65F4182A1048E3
+The publisher landing page was checked. Full book PDF fetches were
+unreliable; the exact definition was checked in the accessible paper [2].
+
+[2] R. Chen and A. S. Kechris, Structurable equivalence relations,
+Introduction (A), and Proposition 5.23(a) for compression/amplification.
+https://rynchn.github.io/math/structurable.pdf
+https://arxiv.org/abs/1606.01995
+
+[3] G. Ma and S. Song, Borel completeness of the class of countable
+Steiner triple systems, arXiv:2608.20955v1, Section 2.2.
+https://arxiv.org/html/2608.20955v1#S2.SS2
+Definition and free-completion construction were checked in the full HTML.
+The paper concerns isomorphism complexity; its Borel completeness result
+is not itself used to establish classwise structurability here.
+
+[4] P. J. Cameron, Encyclopaedia of Design Theory, Steiner triple systems,
+finite existence theorem.
+https://webspace.maths.qmul.ac.uk/p.j.cameron/design/encyc/sts/m/
+
+Existing local research assets: a bounded MRS query for "Steiner" in
+MeasureEquivalenceResearch/research-data returned no matches, with
+response_complete=true. This does not certify that all local collections
+lack related material. No formal project records, review states, objects,
+or maps were changed. No numerical computation is needed for the proof.

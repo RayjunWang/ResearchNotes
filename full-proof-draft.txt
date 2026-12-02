@@ -1,0 +1,261 @@
+SigmaDelta topology after deleting isolated points
+Full proof draft under review, 2026-10-01
+
+Status: candidate counterexample; final verdict intentionally withheld during the
+user-requested research window, which ends no earlier than 06:04:29 UTC.
+This working file is outside the formal research archive.
+
+NOTATION AND THE PROPOSED OBSTRUCTION
+
+All effective pointclasses below are lightface. Let N=omega^omega, let D be the
+topology with basis the Delta^1_1 subsets of N, and let S be Sami's SigmaDelta
+topology, whose basis consists of the Sigma^1_1 sets that are D-closed. Let I be
+the set of S-isolated points and X=N\I, with the subspace topology.
+
+We aim to construct a nonempty, ordinarily perfect compact set K contained in
+2^omega such that K is Sigma^1_1 and
+
+  (*) For every ordinarily closed Sigma^1_1 set F contained in 2^omega,
+      K intersect F is relatively clopen in K for the ordinary topology.
+
+After proving (*), an effective Borel induction will show D|K=ordinary|K, and
+then the definition of S will show S|K=ordinary|K. Since K itself is ordinarily
+closed and Sigma^1_1, it is S-clopen. Its perfectness will ensure K subset X.
+Thus X would contain a nonempty compact open subset, which usual Baire space
+does not possess. No assertion that an arbitrary usual compact set stays compact
+under refinement is being used; equality of the restricted topologies is the
+essential intermediate step.
+
+THE CONSTRUCTION
+
+Put kappa=omega_1^CK. For a finite binary string u, [u] denotes its usual Cantor
+cylinder. Fix a universal lightface Pi^1_1 relation W(e,u). Thus W_e ranges over
+all lightface Pi^1_1 subsets of 2^{<omega}. Set U_e=union_{u in W_e}[u].
+
+These U_e include the complements of all ordinarily closed Sigma^1_1 sets F:
+the code W_F={u:[u] intersect F is empty} is Pi^1_1, and closedness gives
+2^omega\F=union_{u in W_F}[u]. Universality does not require an effective test
+for which Sigma^1_1 formulas happen to define closed sets.
+
+Choose uniformly recursive rooted trees T_{e,u} on omega^{<omega} such that
+u in W_e iff T_{e,u} is well founded. Simultaneously peel the leaves of these
+trees. More precisely, let C_0 be empty; let C_{alpha+1} be C_alpha together
+with every coded node (e,u,v) whose immediate successors in T_{e,u} all belong
+to C_alpha; and take unions at nonzero limit stages. Let W_e^alpha consist of
+the u for which the root of T_{e,u} belongs to C_alpha. Then W_e^alpha increases
+with alpha and union_{alpha<kappa} W_e^alpha=W_e, since each well-founded
+recursive tree has rank below kappa.
+
+Write E_alpha(e,v) for the finite-prefix condition
+
+  some u prefix of v belongs to W_e^alpha.
+
+This means [v] is included in the currently enumerated part of U_e. Its failure
+does not assert that [v] is disjoint from U_e, a distinction used by the action.
+
+We construct full splitting embeddings f_alpha:2^{<omega}->2^{<omega} for
+alpha<kappa. A full splitting embedding sends the empty string to itself,
+preserves strict extension, and sends incompatible strings to incompatible
+strings. Start with f_0(s)=s.
+
+At stage alpha+1, priority e is eligible if there are strings s,t with
+
+  |s|=e+1, s a proper prefix of t,
+  not E_alpha(e,f_alpha(s)), and E_alpha(e,f_alpha(t)).
+
+If no priority is eligible, keep f unchanged. Otherwise choose the least
+eligible e and then the eligible pair (s,t) with the least code in a fixed
+recursive enumeration of finite-string pairs. Replace the input cone at s by
+the input cone at t:
+
+  f_{alpha+1}(s concatenated r)=f_alpha(t concatenated r)
+      for every finite binary r,
+
+leaving the values at all other input nodes unchanged. This remains a full
+splitting embedding. Its body loses its old cone above f_alpha(s), except for
+the retained subcone above f_alpha(t). No deletion list needs to be maintained.
+
+At a nonzero limit lambda, take the pointwise eventual values of f_alpha for
+alpha<lambda. To make this a total recursion without presupposing convergence,
+use the identity embedding if the eventual-value relation is not a total full
+splitting embedding. The finite-injury verification below proves that this
+default is never used. All choices concern
+fixed natural-number indices, so the rule is independent of the numerical
+labels used for a coded well-order of the stages. If one formally allows
+malformed predecessor states as arguments of the transition operator, give
+those arguments the identity embedding as well. No correct history encounters
+them.
+
+FINITE INJURY AND THE FINAL COMPACT BODY
+
+An action of priority j>e fixes all values f_alpha(s) at input length e+1.
+Between consecutive actions of priorities below e, priority e acts at most once
+at each of its 2^(e+1) roots: after acting there, that root's image has a prefix
+in W_e^alpha, and this remains true until a higher-priority action changes it.
+At each preceding good limit, the marker keeps its constant tail value and
+the peeled-node set is a union, so this protection also persists across limits.
+Inductively, the number a_e of actions of e is finite, with the bound
+
+  a_e <= 2^(e+1) (1 + sum_{j<e} a_j).
+
+Consequently an input marker s can change only finitely often, since only
+priorities e<|s| affect it.
+
+There is no circularity at limit stages. If a first limit used the default,
+the same finite action bounds would hold below that limit. Each marker would
+then be constant after its last affecting action. Previous good limits also
+preserve this constant tail. The eventual values would therefore exist for
+all markers and would form a splitting embedding, contrary to using the
+default. Hence every limit is good. Applying the bounds to the whole run
+likewise gives the final eventual embedding f at kappa.
+
+For an embedding g, write
+
+  P(g)={union_n g(z restricted to n):z in 2^omega}.
+
+This is a nonempty perfect ordinary compact set. At an acting successor stage,
+
+  P(f_{alpha+1})=P(f_alpha)\([f_alpha(s)]\[f_alpha(t)]).
+
+In particular the bodies decrease. At a limit lambda,
+
+  P(f_lambda)=intersection_{alpha<lambda}P(f_alpha).
+
+Indeed, put Q_n(g)=union_{|s|=n}[g(s)], so P(g)=intersection_n Q_n(g).
+Every successor action makes each Q_n decrease: a transplanted input string
+has greater length than its old name. Explicitly, for a changed input sr of
+length n, put p=(tr) restricted to n. Then
+[f_{alpha+1}(sr)]=[f_alpha(tr)] is contained in [f_alpha(p)], which belongs
+to Q_n(f_alpha). At a good
+limit, the finitely many level-n marker values stabilize, so
+Q_n(f_lambda)=intersection_{alpha<lambda}Q_n(f_alpha). Interchanging the two
+intersections proves the body equality. This also proves it at the final
+limit kappa. Individual markers need not move by extension; the monotonicity
+assertion concerns the unions Q_n.
+
+Put K=P(f)=intersection_{alpha<kappa}P(f_alpha). It is nonempty, ordinarily
+compact, and perfect. It remains to verify its lightface definition.
+
+WHY THE DEFINITION IS LIGHTFACE
+
+Here is a direct coding argument, avoiding an informal oracle relativization.
+Given a natural-number code w for a recursive well-order, one real H can code
+the complete history of the two state components: the peeled-node set C and
+the embedding f at every stage of w. The predicate
+CorrectHistory(w,H) is arithmetic. Here a well-order code comprises indices
+for its recursive domain and order relation; totality and the linear-order
+axioms are arithmetic requirements, and well-foundedness is Pi^1_1.
+The history predicate constrains all used embedding coordinates. All
+successor choices quantify only over
+natural-number codes. At a limit stage i, the condition for marker s to have
+eventual value u is
+
+  exists j<_w i forall k<_w i
+      (j<=_w k implies f_k(s)=u).
+
+Testing that these values form a total splitting embedding, and otherwise
+selecting the identity default, is also arithmetic: substitute the displayed
+eventual-value condition into the embedding axioms, using only number
+quantifiers. So is the leaf-peeling
+recursion. In particular, no real quantifier or oracle for Kleene's O occurs
+inside CorrectHistory.
+
+For a full splitting embedding g and a finite binary t, define the finite test
+
+  Out(t,g) iff for every s in 2^{|t|}, t is not a prefix of g(s).
+
+Because |g(s)|>=|s|, this is equivalent to [t] intersect P(g) being empty. Let
+R={t:Out(t,f_alpha) for some alpha<kappa}. Decreasing bodies show that every
+cylinder coded by R misses K. Conversely, if [t] misses K=P(f), the finitely
+many markers at level |t| stabilize simultaneously at a stage below kappa, so
+Out(t,f_alpha) already holds at that stage. Consequently
+
+  K=2^omega\union_{t in R}[t].
+
+For every true recursive well-order w there exists a correct history by
+ordinary transfinite recursion, and its used state coordinates are unique.
+Order invariance identifies this history with the corresponding initial
+segment of the construction above. Thus
+
+  t in R iff exists w [WO(w) and forall H
+       (CorrectHistory(w,H) implies exists i in dom(w) Out(t,f_i^H))].
+
+WO is Pi^1_1, and the universally quantified implication is Pi^1_1 because its
+matrix is arithmetic. Integer existential quantification preserves Pi^1_1.
+Hence R is lightface Pi^1_1. Existence of a history for every true w is essential
+here: it prevents the implication from holding vacuously. Conversely, every
+witnessing stage below kappa occurs in a sufficiently long recursive well-order,
+so the formula defines exactly R.
+
+It follows that
+
+  x in K iff x in 2^omega and forall n (x restricted to n not in R)
+
+is lightface Sigma^1_1. Closure of Sigma^1_1 under number quantification is
+being used. The final embedding f need not be hyperarithmetic, and no such
+claim is needed.
+
+VERIFYING THE CLOSED-SET TRACE PROPERTY
+
+Fix e and go beyond every action of priorities <=e. The level-(e+1) roots are
+then fixed. Consider one final cone with root s of that length. If this cone
+meets U_e, there is a final descendant t of s such that f(t) extends a string
+u in W_e. Choose a later stage at which u has entered W_e^alpha and both marker
+values f_alpha(s),f_alpha(t) have stabilized.
+
+If f(s) had no prefix in W_e, priority e would be eligible at that stage, forcing
+an action of some priority <=e, a contradiction. Thus any final cone meeting
+U_e has its root cylinder included in U_e. Every other final cone is disjoint
+from U_e. Therefore K intersect U_e is a union of finitely many relative
+cylinders and is clopen in K.
+
+Applying this to U_e=2^omega\F proves (*).
+
+TRANSFERRING COMPACTNESS TO SIGMADELTA
+
+For each Delta^1_1 set A, prove that A intersect K is ordinarily clopen by
+induction on a computable well-founded Borel code for A. The effective Borel
+theorem provides such a code with basic-cylinder leaves, complement, countable
+union, and countable intersection operations. Each subcoded set is again
+Delta^1_1.
+
+Cylinder leaves and complements preserve clopen traces. At a union node
+A=union_n A_n, the inductive hypothesis makes A intersect K open in K. Its
+complement K\A is closed in K and hence in 2^omega, since K is ordinarily
+closed. It is Sigma^1_1 because K is Sigma^1_1 and A is Delta^1_1. Property (*)
+therefore makes K\A clopen. At an intersection node the trace is closed by the
+inductive hypothesis and is Sigma^1_1, so (*) makes the trace clopen directly.
+This completes the induction. Thus D|K is exactly the ordinary topology on K.
+
+Now let B be an S-basic set. B intersect K is Sigma^1_1 and is closed for D|K,
+so it is ordinarily closed in K and hence in 2^omega. By (*) it is clopen in K.
+Every S-basic trace is therefore ordinarily open, giving S|K=ordinary|K.
+
+Because K itself is ordinarily closed and Sigma^1_1, it is D-closed and is an
+S-basic clopen set. Its subspace topology is compact and perfect. If x in K
+were isolated in the ambient S-space, its singleton would also be open in K,
+contradicting perfectness. Thus K is contained in X=N\I and is compact open
+there. This argument avoids needing a separate characterization of I.
+
+Usual Baire space has no nonempty compact open subset: such a subset would
+contain a cylinder [s], which is closed in Baire space and hence closed in that
+compact subset. But [s] is noncompact, as witnessed by its cover by the
+pairwise disjoint cylinders [s concatenated n], n in omega. This would finish
+the proposed nonhomeomorphism proof once the research-window audits conclude.
+
+SOURCE CHECKS
+
+Sami, arXiv:1908.09214v1, Definition 1.1 (topologies), Theorem 1.3 (Polishness
+and effective Borel hierarchy): https://arxiv.org/html/1908.09214v1
+
+Marks, Effective Descriptive Set Theory, Definitions 1.24-1.26 and Theorem 1.27
+(effective Borel codes): https://math.berkeley.edu/~marks/notes/edst_notes3.pdf
+
+Cenzer and Remmel, Effectively Closed Sets (2017 draft), Theorem 2.8.1, printed
+p.87 (ordinary Martin-Pour-El thin-class construction). The higher construction
+and its lightface coding are proved here, not inferred from an oracle analogy:
+https://people.clas.ufl.edu/cenzer/files/Closed-Sets-Book-2017.pdf
+
+The user's note C:\Users\1\Downloads\SigmaDelta.pdf, especially Corollary 3,
+was used for independent closure/category consistency checks; it is not an
+unproved premise of this candidate proof.
